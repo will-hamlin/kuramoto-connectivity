@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An explicit constant below the three-quarter Kuramoto connectivity bound},
+ pdfauthor={Prepared for Will},pdfsubject={Research draft; human review pending}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sames}{\sum_{\mathrm{same}}}
+\newcommand{\adjs}{\sum_{\mathrm{adj}}}
+\newcommand{\opps}{\sum_{\mathrm{opp}}}
+\setlength{\emergencystretch}{2em}
+\title{An explicit constant below the three-quarter\\Kuramoto connectivity bound}
+\author{Prepared for Will\\\small Research draft --- human review pending}
+\date{November 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extract the explicit constant $\eta=2^{-601}$ from the qualitative
+three-quarter improvement of Lepsveridze and Zhang. For every finite simple
+undirected unweighted graph on $n\ge2$ vertices with minimum degree
+$\delta/(n-1)\ge3/4-\eta$, every local minimum of the homogeneous Kuramoto
+energy is fully synchronized. The statement includes degenerate local
+minima. The proof makes the four-cluster extraction, bulk Hessian estimate,
+and exceptional-vertex estimate quantitative, then retains the cubic descent
+needed to exclude the exact quarter-turn configuration. This is explicit
+constant extraction from an existing strategy, not a determination of the
+critical connectivity or a claim of almost-everywhere dynamical convergence.
+\end{abstract}
+
+\section{Statement and conventions}
+Let $G=(V,E)$ be a finite simple undirected unweighted graph, $n=|V|\ge2$,
+and $\delta$ its minimum degree. On $\T^V$, where
+$\T=\mathbb R/(2\pi\mathbb Z)$, put
+\[
+ E_G(\theta)=-\sum_{\{u,v\}\in E}\cos(\theta_u-\theta_v),
+ \qquad \mu(G)=\frac{\delta}{n-1},\qquad \nu(G)=\frac{\delta+1}{n}.
+\]
+Full synchronization means that all phases are equal in $\T$. Define
+$\mu_c$ as the infimum of the $a\in[0,1]$ such that every graph in this
+class with $\mu(G)\ge a$ has only fully synchronized energy local minima.
+
+\begin{theorem}\label{thm:main}
+If $\mu(G)\ge3/4-2^{-601}$, every local minimum of $E_G$ is fully
+synchronized. In particular, $\mu_c\le3/4-2^{-601}$.
+\end{theorem}
+
+The upper-bound strategy is due to Lepsveridze and Zhang~\cite{LZ}, whose
+qualitative theorem supplies a positive but unspecified gap below $3/4$.
+Earlier work includes Taylor~\cite{Taylor} and the three-quarter bound of
+Kassabov, Strogatz and Townsend~\cite{KST}. Lower-bound constructions include
+Yoneda, Tatsukawa and Teramae~\cite{YTT}, Canale~\cite{Canale}, and the
+subsequent improvement beyond $11/16$ by O'Keeffe~\cite{OK}. The exact
+critical value remains open. Our contribution here is a conservative,
+checkable choice of constants in the strategy of~\cite{LZ}; no priority
+claim for the qualitative landscape theorem is intended.
+
+Biological rhythms and robot central pattern generators motivate the study
+of coupled phases; for example, Namura and Nakao~\cite{NN} use six
+phase-reduced oscillators for hexapod gait transitions. The present theorem
+is purely mathematical and establishes no robot-control or biological result.
+
+For analysis only, set $w_{uu}=1$ in the adjacency matrix. These diagonal
+entries change neither the energy derivatives nor the quadratic forms
+below. A local minimum satisfies
+\begin{equation}\label{eq:conditions}
+ \sum_v w_{uv}\sin(\theta_u-\theta_v)=0,
+ \qquad Q_{VV}(F):=\sum_{u,v}w_{uv}\cos(\theta_u-\theta_v)
+ |F(u)-F(v)|^2\ge0
+\end{equation}
+for every $F:V\to\mathbb C$. The complex inequality is the sum of the
+real and imaginary Hessian tests. We use $Q_{AB}$ for the same ordered sum
+over $A\times B$. These necessary conditions alone do not imply local
+minimality; the final step uses an explicit energy descent.
+
+\section{Order parameters and quantitative clustering}
+Write $\rho_k=n^{-1}\sum_v e^{\ii k\theta_v}$ for $k=1,2$ and
+$C(t)=\cos t-\cos^2t$. We use the following two source estimates, stated
+with our normalization and the unchanged local-minimum hypothesis.
+For a local minimum and any $p\in[0,1]$ with $\nu(G)\ge p$,
+\begin{equation}\label{eq:sourceP}
+ 1-2|\rho_1|^2+|\rho_2|^2
+ \le\sqrt{16(1-p)^2-8|\rho_1|^2(1-|\rho_2|)}.
+\end{equation}
+This is Proposition~1 of~\cite{LZ}. Lemma~1 there gives
+\begin{equation}\label{eq:sourceL}
+ \sum_{u,v}(1-w_{uv})C(\theta_u-\theta_v)
+ \le\frac{n^2}{2}(-1+2|\rho_1|^2-|\rho_2|^2).
+\end{equation}
+Their energy differs from ours by the constant $|E|$.
+
+\begin{lemma}\label{lem:moments}
+If $0\le e\le1/64$, $\nu(G)\ge3/4-e$, and $\theta$ is a
+nonsynchronized local minimum, then
+$2|\rho_1|^2+|\rho_2|^2\le(33/4)e$.
+Consequently, for every $t>0$, $e\le\min(1/64,t^2/16)$ implies
+$|\rho_1|,|\rho_2|<t$.
+\end{lemma}
+\begin{proof}
+Since $\nu>1/2$, $G$ is connected: a smallest component of a disconnected
+graph would have at most $n/2$ vertices and imply $\delta+1\le n/2$.
+Rotate so $\rho_1=a\ge0$ is real. The diagonal Hessian test and equilibrium
+give, with $r_u=n^{-1}\sum_vw_{uv}\cos(\theta_u-\theta_v)$,
+\[
+ r_u\ge1/n,\qquad n^{-1}\sum_vw_{uv}e^{\ii\theta_v}
+ =r_ue^{\ii\theta_u},\qquad |a-r_ue^{\ii\theta_u}|\le1-\nu.
+\]
+If $a>1-\nu$, all phases have positive cosine. Representatives in
+$(-\pi/2,\pi/2)$ then have range less than $\pi$. At a maximal phase,
+every equilibrium summand is nonnegative, so every neighbor has the same
+phase. Connectedness propagates this equality. Thus nonsynchronization
+implies $a\le1-\nu\le1/4+e$. Put $d=|\rho_2|\le1$. The left side
+of~\eqref{eq:sourceP} is positive since $a\le17/64$. Squaring it at
+$p=3/4-e$ gives
+\[
+ 0\le8e+16e^2-4a^2+8a^2d-2d^2+4a^2d^2-4a^4-d^4.
+\]
+Use $8d\le2+8d^2$ and $12a^2\le867/1024<1$. The right side is at most
+$8e+16e^2-2a^2-d^2$, proving the claim. Finally
+$a,d\le3\sqrt e\le3t/4<t$.
+\end{proof}
+
+\begin{lemma}\label{lem:arcs}
+Let $0<\varepsilon\le1/16$ and $\gamma=\varepsilon^6/2^{40}$.
+If a local minimum satisfies $\nu\ge3/4-\gamma$ and
+$|\rho_1|,|\rho_2|\le\gamma$, there exist a phase $\theta_*$ and
+four disjoint sets $S_j$, $0\le j\le3$, with
+\[
+ |S_j|\ge(1/4-\varepsilon)n,
+ \qquad d_{\T}(\theta_v,\theta_*+j\pi/2)\le\varepsilon
+ \quad(v\in S_j).
+\]
+\end{lemma}
+\begin{proof}
+All complement edges in this proof are unordered. Set
+$m=|E(\overline G)|$, $w=\varepsilon/64$, and $r=\varepsilon^2/1024$.
+The degree bound,~\eqref{eq:sourceL} divided by two, and $C\ge-2$ imply
+\[
+ (1/8-\gamma^2/4)n^2\le m\le(1/8+\gamma/2)n^2,
+ \quad 0\le\sum_{\overline G}(C+2)\le2\gamma n^2.
+\]
+For $d=d_{\T}(t,\pi)\in[0,\pi]$,
+$C(t)+2=(1-\cos d)(2+\cos d)\ge d^2/8$; use
+$\sin y\ge2y/\pi$ on $[0,\pi/2]$ and $\pi<4$.
+Retain only complement edges with antipodal phase error at most $w$,
+forming a graph $H$. At most $16\gamma n^2/w^2$ edges were removed, so
+\[
+ \Delta(H)\le(1/4+\gamma)n,\qquad
+ 2|E(H)|\ge(1/4-D)n^2,\qquad
+ D=\gamma^2/2+32\gamma/w^2\le33\gamma/w^2.
+\]
+Call a vertex good if its $H$-degree is at least $(1/4-r)n$.
+Summing deficits from the common upper bound $(1/4+\gamma)n$ shows
+that the number of nongood vertices is at most
+\[
+ \frac{\gamma+D}{\gamma+r}n
+ \le\frac{34\gamma}{rw^2}n
+ =\frac{34\varepsilon^2}{2^{18}}n<n/1024.
+\]
+A good vertex has more than $n/8$ neighbors, hence has a good neighbor.
+Choose a good edge $uv$, put $\theta_*=\theta_u$, and take
+$S_0=N_H(v)$, $S_2=N_H(u)$. Their sizes lie between
+$(1/4-r)n$ and $(1/4+\gamma)n$. Their phases lie within $2w$ and $w$
+of $\theta_*$ and $\theta_*+\pi$, respectively, so the sets are disjoint.
+
+Let $T=S_0\cup S_2$ and $R=V\setminus T$. Then
+$|T|\ge(1/2-2r)n$ and $|R|\ge(1/2-2\gamma)n>n/4$.
+On $T$, $\cos(2(\theta_x-\theta_*))\ge1-8w^2$. The second moment gives
+\[
+ \sum_{x\in R}[1+\cos(2(\theta_x-\theta_*))]
+ \le n-2|T|+\gamma n+8w^2|T|
+ \le(4r+\gamma+8w^2)n.
+\]
+If $d$ is distance to the two quarter-turn centers, then
+$1+\cos(2y)=2\sin^2d\ge d^2/2$. Thus at most
+\[
+ \frac{8(4r+\gamma+8w^2)}{\varepsilon^2}n
+ =\left(\frac3{64}+\frac{8\gamma}{\varepsilon^2}\right)n<n/16
+\]
+vertices of $R$ are farther than $\varepsilon/2$ from both centers.
+Since also fewer than $n/1024$ vertices are nongood, there is a good
+$u'\in R$ near one of those centers, with a good neighbor $v'$.
+Their opposite neighborhoods have at least $(1/4-r)n$ vertices and
+lie within $\varepsilon/2+2w$ and $\varepsilon/2+w$ of the two remaining
+centers. Label them $S_1,S_3$. All four arcs of radius $\varepsilon$
+are disjoint, and $r\le\varepsilon$. The cardinality arguments are
+strictly positive for every finite $n$; no size limit was used.
+\end{proof}
+
+We say a configuration is $(h,\rho,\alpha,\beta)$-clustered if, after
+a rotation, $B_j$ is the \emph{full closed} arc of vertices at distance
+at most $h$ from $j\pi/2$, $B=\bigcup_jB_j$, $X=V\setminus B$, and,
+writing $\theta_v=j\pi/2+x_v$ on $B_j$,
+\begin{equation}\label{eq:clustering}
+ \begin{gathered}
+ (1/4-\rho)n\le|B_j|\le(1/4+\rho)n,\qquad |X|\le\beta n,\\
+ \bar t=|B|^{-1}\sum_{B}x_v,\quad t_v=x_v-\bar t,
+ \quad |\bar t|\le\alpha,\quad \sum_B|t_v|\le\alpha|B|.
+ \end{gathered}
+\end{equation}
+Here and below $0<h\le1/4$, so the four arcs are disjoint.
+For positive $\rho,\alpha,\beta$ set
+\begin{equation}\label{eq:wrapper}
+ \varepsilon=\min(1/16,h/2,\rho/4,\beta/8,\alpha/8),\quad
+ \gamma=\varepsilon^6/2^{40},\quad \eta_{\rm cl}=\gamma^2/16.
+\end{equation}
+Every nonsynchronized local minimum with $\nu\ge3/4-\eta_{\rm cl}$
+is so clustered. Indeed Lemma~\ref{lem:moments} makes both moments
+less than $\gamma$, and Lemma~\ref{lem:arcs} applies. Its sets satisfy
+$S_j\subseteq B_j$ and $S_k\cap B_j=\varnothing$ for $k\ne j$; hence
+\[
+ (1/4-\varepsilon)n\le|B_j|\le(1/4+3\varepsilon)n,
+ \qquad |X|\le4\varepsilon n.
+\]
+At most $4\varepsilon n$ bulk vertices lie outside the $S_j$, giving
+\[
+ |B|^{-1}\sum_B|x_v|
+ \le\varepsilon+\frac{4\varepsilon h}{1-4\varepsilon}
+ \le\frac73\varepsilon<\alpha/2.
+\]
+Thus $|\bar t|<\alpha/2$ and the centered mean absolute offset is
+less than $\alpha$, proving~\eqref{eq:clustering}.
+
+\section{A quantitative bulk test}
+\begin{lemma}\label{lem:bulk}
+Suppose an equilibrium satisfies~\eqref{eq:clustering},
+$\nu\ge3/4-\eta$, $\eta\ge0$, $0<h\le1/32$, and $0\le\alpha\le h/2$.
+Set $b=|X|/n$, $n\sigma^2=\sum_Bt_v^2$, and
+$F(v)=\ii^j(1+\ii t_v)$ on $B_j$. Then
+\begin{equation}\label{eq:bulk}
+ Q_{BB}(F)\le[-1/4+22(\rho+\eta)]n^2\sigma^2+22n^2\alpha b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Indices are modulo four. The notation $\sames$ sums ordered pairs within
+each $B_j$, $\opps$ sums ordered pairs $B_j\times B_{j+2}$, and
+$\adjs$ sums $B_j\times B_{j+1}$ once, without reverse orientations.
+Put $\Delta=t_u-t_v=x_u-x_v$. We have
+\[
+ \sum_Bt_v=0,\quad |t_v|\le h+\alpha,\quad |\Delta|\le2h,
+ \quad \sum_{u,v\in B}\Delta^2=2|B|n\sigma^2\le2n^2\sigma^2.
+\]
+Consequently $\adjs\Delta^2\le n^2\sigma^2$,
+$\adjs|\Delta|^3\le2hn^2\sigma^2$,
+$\adjs\Delta^4\le4h^2n^2\sigma^2$, and
+$\adjs(t_u^2+t_v^2)\le n^2\sigma^2$.
+The global estimates
+\[
+ |\sin x|\le|x|,\quad 1-\cos x\le x^2/2,\quad
+ |\sin x-x|\le|x|^3/6,\quad
+ |\sin x-x\cos x|\le|x|^3/3
+\]
+follow by integration (the last derivative is $x\sin x$).
+For $|x|\le2h$ they imply $0\le x\sin x\le x^2$,
+$x\sin x\ge x^2-x^4/6$, and $\cos x\ge1-2h^2>0$.
+
+Multiply equilibrium at $u\in B$ by $t_u$ and sum. Same and opposite
+terms pair by antisymmetry; adjacent terms pair to $-w\Delta\cos\Delta$.
+Thus
+\begin{equation}\label{eq:cancellation}
+ \adjs w\Delta\cos\Delta
+ =\tfrac12\sames w\Delta\sin\Delta
+ -\tfrac12\opps w\Delta\sin\Delta+R,
+ \quad |R|\le n^2\alpha b,
+\end{equation}
+where $R=\sum_{u\in B,v\in X}t_uw_{uv}\sin(\theta_u-\theta_v)$.
+Directly expanding the squared differences gives
+\begin{align*}
+ Q_{BB}={}&\sames w\Delta^2\cos\Delta+4\adjs w\sin\Delta
+ -4\adjs w\Delta\sin\Delta\\
+ &+2\adjs w(t_u^2+t_v^2)\sin\Delta
+ -\opps w[4+(t_u+t_v)^2]\cos\Delta.
+\end{align*}
+The five terms, in this order, have the following upper bounds:
+\begin{align*}
+ &\sames\Delta^2;\qquad
+ 2\sames\Delta^2+4n^2\alpha b+\tfrac83hn^2\sigma^2;\\
+ &-4\adjs w\Delta^2+\tfrac83h^2n^2\sigma^2;\qquad
+ 4hn^2\sigma^2;\qquad -(4-8h^2)\opps w.
+\end{align*}
+For the second bound use~\eqref{eq:cancellation} and
+$|\sin\Delta-\Delta\cos\Delta|\le|\Delta|^3/3$, discarding the
+nonpositive opposite contribution. The other bounds follow from the
+displayed elementary estimates. Their sum is
+\begin{equation}\label{eq:bulkstage}
+ \begin{split}
+ Q_{BB}\le{}&3\sames\Delta^2-4\adjs w\Delta^2
+ -(4-8h^2)\opps w\\
+ &+(20h/3+8h^2/3)n^2\sigma^2+4n^2\alpha b.
+ \end{split}
+\end{equation}
+To estimate the first two terms put $T_j=\sum_{B_j}t_u$ and
+$U_j=\sum_{B_j}t_u^2$. Expansion yields
+\begin{align*}
+ \sames\Delta^2&\le(1/2+2\rho)n^2\sigma^2-2\sum_jT_j^2,\\
+ \adjs\Delta^2&\ge(1/2-2\rho)n^2\sigma^2-2\sum_jT_jT_{j+1}.
+\end{align*}
+Here $\sum_jT_j=0$ implies
+$\sum_jT_jT_{j+1}=-(T_0+T_2)^2\le0$, so
+$3\sames\Delta^2-4\adjs\Delta^2\le(-1/2+14\rho)n^2\sigma^2$.
+
+The loop convention gives exactly
+$\sum_v(1-w_{uv})\le(1/4+\eta)n$. Subtracting missing opposite
+neighbors, for $u\in B_j$,
+\[
+ \sum_{v\in B_{j-1}\cup B_{j+1}}(1-w_{uv})
+ \le(\eta+\rho)n+\sum_{v\in B_{j+2}}w_{uv}.
+\]
+Since $\Delta^2\le2(t_u^2+t_v^2)$, the missing-adjacent contribution obeys
+\[
+ M:=\adjs(1-w)\Delta^2
+ \le2(\eta+\rho)n^2\sigma^2+2(h+\alpha)^2\opps w.
+\]
+Substitute $\adjs w\Delta^2=\adjs\Delta^2-M$ into~\eqref{eq:bulkstage}.
+The coefficient of $\opps w$ is at most
+$-[4-8h^2-8(h+\alpha)^2]\le-(4-26h^2)<0$. Dropping this term leaves
+\[
+ Q_{BB}\le[-1/2+22\rho+8\eta+20h/3+8h^2/3]n^2\sigma^2
+ +4n^2\alpha b.
+\]
+At $h=1/32$ the trigonometric error equals $27/128$, leaving
+$-37/128\le-1/4$. Enlarging the nonnegative error coefficients proves
+\eqref{eq:bulk}. Notice that $b$ is the actual exceptional fraction.
+\end{proof}
+
+\section{Exceptional vertices with a uniform negative margin}
+For $0<h\le1/4$ define
+\begin{equation}\label{eq:exceptionconstants}
+ q_0=\frac{23}{32},\qquad \kappa=\frac{h^2}{320000},\qquad
+ \tau_0=\frac{\kappa}{96}.
+\end{equation}
+\begin{lemma}\label{lem:ideal}
+Suppose $d_{\T}(\phi,j\pi/2)\ge h/2$ for all $j$,
+$0\le W_j\le1/4$, $\sum_jW_j\ge q_0$, and
+$\sum_jW_j\sin(j\pi/2-\phi)=0$. Some $|z|=1$ then satisfies
+\[
+ \sum_jW_j\cos(j\pi/2-\phi)|z-\ii^j|^2\le-\kappa.
+\]
+\end{lemma}
+\begin{proof}
+A quarter-turn relabeling puts $\phi\in[h/2,\pi/2-h/2]$.
+Let $s=\sin\phi$, $c=\cos\phi$, $S=s+c$, and
+$\Xi=\sqrt{1+s^2}+\sqrt{1+c^2}$. With $p=sc$,
+\[
+ \Xi^2=3+2\sqrt{2+p^2}\le3+2\sqrt2+2p
+ \le(3+2\sqrt2)(1+2p)=(1+\sqrt2)^2S^2.
+\]
+Thus $\Xi/(\Xi+S)\le1/\sqrt2$, whereas
+$q_0-1/\sqrt2>1/100$: indeed $(567/800)^2>1/2$ and
+$23/32-567/800=1/100$.
+
+Set $a=W_0+W_2$, $d=W_1+W_3$, $q=a+d$, and $R=|ac+\ii ds|$.
+Balance says $W_0-W_2+\ii(W_1-W_3)=r(c+\ii s)$ for a real $r$.
+Both $a,d\ge q-1/2\ge7/32$, so $R\ge7/32$ and we may choose
+$z=(ac+\ii ds)/R$. Expansion gives the exact identity
+\begin{equation}\label{eq:idealidentity}
+ \sum_jW_j\cos(j\pi/2-\phi)|z-\ii^j|^2=2(r-R).
+\end{equation}
+If $r\le0$, the desired negative margin follows from $2R\ge7/16$.
+Otherwise the weight bounds imply
+\[
+ rc\le a\le1/2-rc,\qquad rs\le d\le1/2-rs,\qquad q\le1-rS.
+\]
+If $R\le r$, then $a^2c^2=R^2-d^2s^2\le r^2(1-s^4)$ and its
+counterpart give $a\le r\sqrt{1+s^2}$, $d\le r\sqrt{1+c^2}$.
+Together with $q\le1-rS$ these imply
+$q\le\Xi/(\Xi+S)\le1/\sqrt2$, a contradiction. Hence
+$e=R^2-r^2>0$. Retaining $e$ in the same inequalities gives
+\[
+ a\le r\sqrt{1+s^2}+\sqrt e/c,\qquad
+ d\le r\sqrt{1+c^2}+\sqrt e/s.
+\]
+Writing $L=1/s+1/c$ and eliminating $r\le(1-q)/S$, we obtain
+\[
+ q\le r\Xi+L\sqrt e
+ \le(1-q)\Xi/S+L\sqrt e,
+ \qquad q\le1/\sqrt2+L\sqrt e.
+\]
+Since $s,c\ge m:=\sin(h/2)$, $L\le2/m$ and $e\ge m^2/40000$.
+Also $a,d\le1/2$ give $R\le1/2$, while the differences of opposite
+weights have modulus at most $1/4$, giving $r\le\sqrt2/4<1/2$.
+Therefore $R+r\le1$ and
+\[
+ 2(R-r)=\frac{2e}{R+r}\ge\frac{m^2}{20000}
+ \ge\frac{h^2}{320000}=\kappa.
+\]
+The last inequality uses $\sin(h/2)\ge h/4$, which follows by integrating
+$\cos x\ge1-x^2/2$. Equation~\eqref{eq:idealidentity} finishes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptional}
+Suppose an equilibrium is $(h,\rho,\alpha,\beta)$-clustered,
+$\nu\ge3/4-\eta$, and $0\le\eta,\rho,\alpha,\beta\le\tau_0$.
+For every $u\in X$ there is $|z_u|=1$ such that, with the bulk values
+of Lemma~\ref{lem:bulk}, $Q_{\{u\}B}(z_u,F)\le-\kappa n/2$.
+\end{lemma}
+\begin{proof}
+Put $\phi=\theta_u-\bar t$ and $W_j=n^{-1}\sum_{v\in B_j}w_{uv}$.
+The degree bound and equilibrium give
+\begin{equation}\label{eq:approxweights}
+ 0\le W_j\le1/4+\rho,\quad \sum_jW_j\ge3/4-\eta-\beta,
+ \quad |D_\phi(W)|\le\alpha+\beta,
+\end{equation}
+where $D_\phi(W)=\sum_jW_j\sin(j\pi/2-\phi)$. The last estimate uses
+the 1-Lipschitz property of sine, $\sum_B|t_v|\le\alpha n$, and
+at most $\beta n$ exceptional neighbors.
+
+First scale $W'_j=W_j/(1+4\rho)$. These weights lie in $[0,1/4]$ and
+$\|W-W'\|_1\le4\rho$, since $\sum_jW_j\le1$.
+Write $s=\sin\phi$, $c=\cos\phi$, $d=W'_2-W'_0$,
+$f=W'_1-W'_3$, so $D_\phi(W')=sd+cf$.
+If $|s|\ge|c|$, change the difference $d$ to $-cf/s$; otherwise change
+$f$ to $-sd/c$. The target difference is in $[-1/4,1/4]$.
+A pair of coordinates in $[0,1/4]$ can realize any such difference by
+increasing one coordinate and then decreasing the other; its total
+movement equals the change in difference. The selected denominator has
+modulus at least $1/\sqrt2$. Thus the repaired weights $\widetilde W$
+obey
+\[
+ 0\le\widetilde W_j\le1/4,\quad D_\phi(\widetilde W)=0,\quad
+ \|W-\widetilde W\|_1\le4\rho+\sqrt2(\alpha+\beta).
+\]
+Their mass is at least $3/4-(6+2\sqrt2)\tau_0\ge3/4-9\tau_0
+\ge23/32$, since $\tau_0\le1/288$.
+The full closed arc definition is essential here: $u\notin B$ implies
+its phase is more than $h$ from each original center. Since
+$|\bar t|\le\alpha\le\tau_0\le h/2$, $\phi$ is at least $h/2$
+from every quarter turn. Lemma~\ref{lem:ideal} applies.
+
+For $|z|=|a|=1$ and $|t|\le1$, expanding the squared norm gives
+$\big||z-a(1+\ii t)|^2-|z-a|^2\big|\le5|t|$. Hence
+\[
+ \left|\cos(d+t)|z-a(1+\ii t)|^2-\cos d|z-a|^2\right|\le9|t|.
+\]
+Here $|t_v|\le h+\alpha\le3h/2<1$. Summing the perturbation bound
+costs at most $9\alpha$ after division by $n$; changing weights costs
+at most $4\|W-\widetilde W\|_1$. The normalized actual contribution
+is consequently at most
+\[
+ -\kappa+16\rho+(9+4\sqrt2)\alpha+4\sqrt2\beta
+ \le-\kappa+16(\rho+\alpha+\beta)
+ \le-\kappa/2,
+\]
+because $48\tau_0=\kappa/2$. This proves the claim.
+\end{proof}
+
+\section{Assembly and the degenerate configuration}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose the following positive rational parameters:
+\begin{equation}\label{eq:parameters}
+ \begin{gathered}
+ h=2^{-6},\quad \rho=\alpha=\beta_0=2^{-40},\quad
+ \varepsilon=2^{-43},\quad \gamma=2^{-298},\\
+ \eta_{\rm cl}=2^{-600},\quad \eta=2^{-601},\quad
+ \kappa=\frac1{1310720000},\quad \tau_0=\frac1{125829120000}.
+ \end{gathered}
+\end{equation}
+These satisfy~\eqref{eq:wrapper} and~\eqref{eq:exceptionconstants}.
+Finite-size normalization is preserved exactly:
+\[
+ \nu-\mu=\frac{n-1-\delta}{n(n-1)}\ge0.
+\]
+Suppose a nonsynchronized local minimum exists under the theorem's
+hypothesis. Then $\nu\ge3/4-\eta$ and $\eta\le\eta_{\rm cl}$, so the
+clustering conclusion holds. Put $b=|X|/n\le\beta_0$ and
+$n\sigma^2=\sum_Bt_v^2$. Replacing the permitted exceptional upper
+bound by its actual value $b$ preserves all clustering conditions.
+
+The bulk hypotheses $h\le1/32$ and $\alpha\le h/2$ hold.
+Moreover $\eta,\rho,\alpha,b\le\tau_0$, so
+Lemma~\ref{lem:exceptional} supplies an independent unit value $F(u)=z_u$
+for every exceptional vertex. Symmetry and the unit norms yield
+\[
+ 2Q_{XB}\le-\kappa bn^2,\qquad Q_{XX}\le4b^2n^2.
+\]
+Combining these with the bulk bound and the Hessian condition gives
+\[
+ 0\le Q_{VV}\le[-1/4+22(\rho+\eta)]n^2\sigma^2
+ +n^2b(22\alpha-\kappa+4b).
+\]
+The rational parameters satisfy
+\[
+ 1/4-22(\rho+\eta)\ge1/8,\qquad
+ \kappa-22\alpha-4\beta_0\ge\kappa/2.
+\]
+For example, the second inequality reduces to
+$26/2^{40}\le1/2621440000$; the first follows from
+$\rho+\eta\le2^{-39}$. Thus
+\begin{equation}\label{eq:exactcollapse}
+ 0\le Q_{VV}\le-\tfrac18n^2\sigma^2-\tfrac\kappa2n^2b.
+\end{equation}
+It follows that $\sigma=b=0$. A further global rotation removes
+$\bar t$, leaving exactly $\theta_v=j\pi/2$ on $B_j$, with $B=V$.
+Using an external bound $\beta_0$ in place of the actual $b$ in the bulk
+error would not justify this exact conclusion.
+
+Test the Hessian again with $F(v)=\ii^j$ on $B_j$. Same-cluster
+differences vanish, adjacent cosines vanish, and every opposite edge
+contributes negatively. Thus $Q_{VV}=-4\opps w\ge0$ forces all
+opposite edges absent. Equilibrium at $u\in B_j$ then equates its
+degrees into $B_{j-1}$ and $B_{j+1}$. Summing over each cluster shows
+that all four unordered adjacent-edge counts are equal to some $m\ge0$.
+Rotate $B_0$ by $t$ and $B_1$ by $-t$, leaving $B_2,B_3$ fixed. The
+exact energy change is
+\[
+ E_G(\theta(t))-E_G(\theta)
+ =m[2\sin t-\sin(2t)]=2m\sin t(1-\cos t).
+\]
+If $m>0$, this is negative for arbitrarily small negative $t$, contrary
+to local minimality. This is the cubic descent of~\cite[Lemma~11]{LZ}.
+If $m=0$, every edge lies inside a cluster, so
+\[
+ \nu=(\delta+1)/n\le\max_j|B_j|/n\le1/4+\rho<3/4-\eta,
+\]
+again a contradiction. This argument includes degenerate local minima
+and works for every $n\ge2$.
+\end{proof}
+
+\section{Scope, reproducibility, and disclosure}
+The conclusion concerns the energy landscape. It does not assert that
+almost every trajectory of the Kuramoto gradient flow converges to
+synchrony. In particular, positive semidefiniteness is used only as a
+necessary condition; the cubic variation is indispensable in the final
+degenerate case. No exact value of $\mu_c$, improved lower construction,
+or application theorem is established here. The small value of $\eta$
+reflects deliberately loose estimates, and is not claimed to be optimal.
+
+The accompanying workspace contains expanded analytic arguments and
+independent review reports in the \path{proofs/} directory. The assembly
+is \path{proofs/m2-theorem.md}. The exact-rational ledger
+\path{certify/m2_constants.py} checks 36 arithmetic comparisons and
+the symbolic polynomial identity used in Lemma~\ref{lem:moments}; its
+output is recorded in \path{certify/m2_constants.json}.
+This is a check of constants, not a machine proof of the analytic lemmas.
+
+The complete theorem is additionally formalized in Lean 4.19.0 with
+mathlib v4.19.0. The final declarations in
+\path{formal/Kuramoto/Final.lean} prove real-phase synchronization,
+synchronization on the actual quotient torus, and the stated infimum bound.
+All graph estimates are proved from local minimality and the degree condition.
+The reproducible build, transitive axiom audit, and separate statement audit
+are documented in \path{formal/README.md}. The formal proof uses some
+rearranged estimates, recorded in \path{notes/formal-verification.md};
+it is not a line-by-line translation of this presentation.
+
+AI assistants performed proof design, quantitative derivations, source
+extraction, manuscript preparation, and separate independent reviews of
+the auxiliary arguments and assembly. The complete assembly review is
+recorded in \path{proofs/m2-theorem-review.md} with a passing verdict.
+Those reviews are AI reviews, not human endorsements. AI assistants also
+developed the Lean proofs and separately audited their statements and
+dependencies. No verification across different model families is claimed.
+Will has not yet reviewed or approved the mathematics; the author line
+indicates the intended recipient only. This document is a research draft
+and has not been submitted for publication.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{OK} K. P. O'Keeffe, \emph{Beyond 11/16: dense Kuramoto networks
+that resist synchrony}, arXiv:2610.21271v1 (2026),
+\href{https://arxiv.org/abs/2610.21271v1}{arXiv:2610.21271v1}.
+\bibitem{LZ} S. Lepsveridze and S. Zhang, \emph{Graphs with connectivity
+$3/4-\varepsilon$ are globally synchronizing}, arXiv:2608.20010v1 (2026),
+\href{https://arxiv.org/abs/2608.20010v1}{arXiv:2608.20010v1}.
+\bibitem{KST} M. Kassabov, S. H. Strogatz, and A. Townsend,
+\emph{Sufficiently dense Kuramoto networks are globally synchronizing},
+Chaos \textbf{31}, 073135 (2021),
+\href{https://arxiv.org/abs/2105.11406}{arXiv:2105.11406}.
+\bibitem{Canale} E. A. Canale, \emph{From weighted to unweighted graphs
+in synchronizing graph theory}, arXiv:2209.06362 (2022),
+\href{https://arxiv.org/abs/2209.06362}{arXiv:2209.06362}.
+\bibitem{YTT} R. Yoneda, T. Tatsukawa, and J. Teramae,
+\emph{The lower bound of the network connectivity guaranteeing in-phase
+synchronization}, Chaos \textbf{31}, 063124 (2021),
+\href{https://arxiv.org/abs/2104.05954}{arXiv:2104.05954}.
+\bibitem{Taylor} R. Taylor, \emph{There is no non-zero stable fixed point
+for dense networks in the homogeneous Kuramoto model}, J. Phys. A:
+Math. Theor. \textbf{45}, 055102 (2012),
+\href{https://doi.org/10.1088/1751-8113/45/5/055102}{doi:10.1088/1751-8113/45/5/055102}.
+\bibitem{NN} N. Namura and H. Nakao, \emph{A Central Pattern Generator
+Network for Simple Control of Gait Transitions in Hexapod Robots based
+on Phase Reduction}, arXiv:2404.17139 (2024),
+\href{https://arxiv.org/abs/2404.17139}{arXiv:2404.17139}.
+\end{thebibliography}
+\endgroup
+\end{document}

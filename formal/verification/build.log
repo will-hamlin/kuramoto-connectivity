@@ -1,0 +1,228 @@
+⚠ [1936/1959] Replayed Kuramoto.Basic
+warning: .\.\.\.\Kuramoto\Basic.lean:29:0: automatically included section variable(s) unused in theorem 'Kuramoto.synchronized_iff_integer_turns':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\Basic.lean:52:8: automatically included section variable(s) unused in theorem 'Kuramoto.perturb_zero':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\Basic.lean:56:0: automatically included section variable(s) unused in theorem 'Kuramoto.continuous_perturb':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1937/1959] Replayed Kuramoto.Calculus
+warning: .\.\.\.\Kuramoto\Calculus.lean:22:88: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\Kuramoto\Calculus.lean:124:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\Kuramoto\Calculus.lean:156:13: unused variable `ht`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\Kuramoto\Calculus.lean:192:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [1945/1964] Replayed Kuramoto.MomentIdentity
+warning: .\.\.\.\Kuramoto\MomentIdentity.lean:114:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [1952/1964] Replayed Kuramoto.Proposition
+warning: .\.\.\.\Kuramoto\Proposition.lean:14:0: automatically included section variable(s) unused in theorem 'Kuramoto.sum_abs_cos_sq_add_sum_sin_sq_le_card_sq':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\Proposition.lean:36:25: unused variable `v`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\Kuramoto\Proposition.lean:60:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [1953/1964] Replayed Kuramoto.ClusteringCombinatorics
+warning: .\.\.\.\Kuramoto\ClusteringCombinatorics.lean:12:0: automatically included section variable(s) unused in theorem 'Kuramoto.card_mul_le_sum_of_lower_bound':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\ClusteringCombinatorics.lean:60:0: automatically included section variable(s) unused in theorem 'Kuramoto.exists_mem_avoiding_two':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1956/1971] Replayed Kuramoto.ClusteringPrune
+warning: .\.\.\.\Kuramoto\ClusteringPrune.lean:34:0: automatically included section variable(s) unused in theorem 'Kuramoto.prunedComplement_le':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\ClusteringPrune.lean:145:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [1993/2044] Replayed Kuramoto.Torus
+warning: .\.\.\.\Kuramoto\Torus.lean:20:0: automatically included section variable(s) unused in theorem 'Kuramoto.continuous_phaseQuotient':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\Torus.lean:31:0: automatically included section variable(s) unused in theorem 'Kuramoto.synchronized_iff_phaseQuotient_constant':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1997/2044] Replayed Kuramoto.ClusterData
+warning: .\.\.\.\Kuramoto\ClusterData.lean:33:8: automatically included section variable(s) unused in theorem 'Kuramoto.ClusterData.mem_cluster':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\ClusterData.lean:36:0: automatically included section variable(s) unused in theorem 'Kuramoto.ClusterData.cluster_subset_bulk':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\ClusterData.lean:45:0: automatically included section variable(s) unused in theorem 'Kuramoto.ClusterData.sum_cluster_sum':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\ClusterData.lean:65:0: automatically included section variable(s) unused in theorem 'Kuramoto.ClusterData.sum_deviation_eq_zero':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\ClusterData.lean:74:8: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\Kuramoto\ClusterData.lean:74:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [1999/2044] Replayed Kuramoto.GraphWeights
+warning: .\.\.\.\Kuramoto\GraphWeights.lean:13:8: automatically included section variable(s) unused in theorem 'Kuramoto.loopWeight_self':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\GraphWeights.lean:16:0: automatically included section variable(s) unused in theorem 'Kuramoto.loopWeight_symm':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\GraphWeights.lean:19:0: automatically included section variable(s) unused in theorem 'Kuramoto.loopWeight_nonneg':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\GraphWeights.lean:23:0: automatically included section variable(s) unused in theorem 'Kuramoto.loopWeight_le_one':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2008/2044] Replayed Kuramoto.Rotation
+warning: .\.\.\.\Kuramoto\Rotation.lean:14:0: automatically included section variable(s) unused in theorem 'Kuramoto.synchronized_sub_const_iff':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2012/2044] Replayed Kuramoto.QuarterGraph
+warning: .\.\.\.\Kuramoto\QuarterGraph.lean:53:0: automatically included section variable(s) unused in theorem 'Kuramoto.continuous_quarterLift':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2015/2044] Replayed Kuramoto.Trigonometry
+warning: .\.\.\.\Kuramoto\Trigonometry.lean:16:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\Kuramoto\Trigonometry.lean:16:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\Kuramoto\Trigonometry.lean:47:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\Kuramoto\Trigonometry.lean:47:84: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2016/2044] Replayed Kuramoto.ClusteringGeometry
+warning: .\.\.\.\Kuramoto\ClusteringGeometry.lean:34:0: automatically included section variable(s) unused in theorem 'Kuramoto.pruned_edge_near_antipode':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\ClusteringGeometry.lean:60:0: automatically included section variable(s) unused in theorem 'Kuramoto.disjoint_near_opposite_arcs':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\ClusteringGeometry.lean:151:0: automatically included section variable(s) unused in theorem 'Kuramoto.disjoint_quarter_arcs':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2026/2044] Replayed Kuramoto.ApproximateIdeal
+warning: .\.\.\.\Kuramoto\ApproximateIdeal.lean:31:44: unused variable `hη`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2028/2044] Replayed Kuramoto.RowWeights
+warning: .\.\.\.\Kuramoto\RowWeights.lean:13:8: automatically included section variable(s) unused in theorem 'Kuramoto.Exceptional.edgeWeight_nonneg':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\RowWeights.lean:15:8: automatically included section variable(s) unused in theorem 'Kuramoto.Exceptional.edgeWeight_le_one':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\RowWeights.lean:17:8: automatically included section variable(s) unused in theorem 'Kuramoto.Exceptional.edgeWeight_self':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2030/2044] Replayed Kuramoto.ExactCluster
+warning: .\.\.\.\Kuramoto\ExactCluster.lean:56:4: try 'simp at hx' instead of 'simpa using hx'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2031/2044] Replayed Kuramoto.ClusteringRemainder
+warning: .\.\.\.\Kuramoto\ClusteringRemainder.lean:69:0: automatically included section variable(s) unused in theorem 'Kuramoto.near_quarter_of_not_far':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2033/2044] Replayed Kuramoto.Clustering
+warning: .\.\.\.\Kuramoto\Clustering.lean:30:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\Kuramoto\Clustering.lean:39:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2034/2044] Replayed Kuramoto.ClusterUpgrade
+warning: .\.\.\.\Kuramoto\ClusterUpgrade.lean:56:0: automatically included section variable(s) unused in theorem 'Kuramoto.sum_cluster_cards':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\ClusterUpgrade.lean:61:0: automatically included section variable(s) unused in theorem 'Kuramoto.card_lower_of_four_fibers':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2035/2044] Replayed Kuramoto.BlockDecomposition
+warning: .\.\.\.\Kuramoto\BlockDecomposition.lean:13:0: automatically included section variable(s) unused in theorem 'Kuramoto.testPair_symm':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\BlockDecomposition.lean:27:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2036/2044] Replayed Kuramoto.BulkEquilibrium
+warning: .\.\.\.\Kuramoto\BulkEquilibrium.lean:43:0: automatically included section variable(s) unused in theorem 'Kuramoto.pairSum_weighted_antisymmetric':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2039/2044] Replayed Kuramoto.MissingEdges
+warning: .\.\.\.\Kuramoto\MissingEdges.lean:28:0: automatically included section variable(s) unused in theorem 'Kuramoto.opp_card_row':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\Kuramoto\MissingEdges.lean:95:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2040/2044] Replayed Kuramoto.BulkEstimate
+warning: .\.\.\.\Kuramoto\BulkEstimate.lean:160:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\Kuramoto\BulkEstimate.lean:171:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\Kuramoto\BulkEstimate.lean:280:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2041/2044] Replayed Kuramoto.Assembly
+warning: .\.\.\.\Kuramoto\Assembly.lean:70:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.

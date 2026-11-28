@@ -1,0 +1,1 @@
+scratch/AuditNegative.lean:9:0: error: Unexpected axiom Kuramoto.AuditNegative.syntheticOracle in Kuramoto theorem dependency union

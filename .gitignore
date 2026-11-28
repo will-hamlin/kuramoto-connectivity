@@ -1,0 +1,9 @@
+formal/.lake/
+formal/scratch/
+__pycache__/
+*.pyc
+tmp/
+output/pdf/*.aux
+output/pdf/*.log
+output/pdf/*.out
+output/pdf/*.toc

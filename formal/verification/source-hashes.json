@@ -1,0 +1,210 @@
+[
+  {
+    "path": "Audit.lean",
+    "sha256": "e79627623eda89b7fc936df0629deaebda50ed9834f55f058b7d1d4ba6ab5d84"
+  },
+  {
+    "path": "Kuramoto.lean",
+    "sha256": "770236a857ddfdb28c12834315af0f532f91798c3cd5a21e4533eb1f2b9e6c1b"
+  },
+  {
+    "path": "Kuramoto/ApproximateIdeal.lean",
+    "sha256": "64d3973a820be291556e74efc879a5af3bb5ba04f13d886a1dafc0bb3cba1281"
+  },
+  {
+    "path": "Kuramoto/Assembly.lean",
+    "sha256": "3e79be0afaa5e1ab4eb1f61a2dbe793be8bbf4d5a774f72484bea109c7ab9137"
+  },
+  {
+    "path": "Kuramoto/Basic.lean",
+    "sha256": "daecf508a2bb1229758f2d3f946be7db5bb80879c5791adfa3c91035f17a1186"
+  },
+  {
+    "path": "Kuramoto/BlockDecomposition.lean",
+    "sha256": "ecc3140c90f747bb2bcc65eeb8862723e4fda44302a12d155f11ef1af10a61c6"
+  },
+  {
+    "path": "Kuramoto/BulkAlgebra.lean",
+    "sha256": "fee4cb6e574c6b60fbff0e8cf3b3ad6b790540c2de5091be3d19f35f64157365"
+  },
+  {
+    "path": "Kuramoto/BulkEquilibrium.lean",
+    "sha256": "f40f6ea0edd47d3ac4e115298aaaec610685cdbb87c9ffc61561e43edd265901"
+  },
+  {
+    "path": "Kuramoto/BulkEstimate.lean",
+    "sha256": "39eb9d4175a2a71b87bc625637e5dc53e028748589d4036a9949c0f8d6161384"
+  },
+  {
+    "path": "Kuramoto/BulkEstimatesAux.lean",
+    "sha256": "6965af22cd552376fd28ad1ddddcc9c8a12d8c72ad0ac46d12295d934933f0b9"
+  },
+  {
+    "path": "Kuramoto/BulkMoments.lean",
+    "sha256": "8b86cbb5a437dea78aa47bf2777cebcd0b84f25c4ee4e49fffc2ef844d5d9c03"
+  },
+  {
+    "path": "Kuramoto/BulkPointwise.lean",
+    "sha256": "33c6763f49a621d522a262e9bb1a1c18d8a11550091d473fc81add39120c25bb"
+  },
+  {
+    "path": "Kuramoto/BulkSums.lean",
+    "sha256": "77bd54fc6e3f98fd05ff7fcccc9c58dfad8cf6480910f24cdd62b2507d7a911b"
+  },
+  {
+    "path": "Kuramoto/Calculus.lean",
+    "sha256": "9926c56c4c65a2447da0f7c8952c6ada9bb5c12116983edf29657151bb09963a"
+  },
+  {
+    "path": "Kuramoto/ClusterData.lean",
+    "sha256": "d6829a150bfe17417862d16d90642f263c1dbd460531a8e35d5f5b5dafcb8bbb"
+  },
+  {
+    "path": "Kuramoto/Clustering.lean",
+    "sha256": "6e81a997d0654936c0e44de4d7218cf99ad1b459868a4dfc3ed6640f05fdfa07"
+  },
+  {
+    "path": "Kuramoto/ClusteringCombinatorics.lean",
+    "sha256": "3918f3262faf8924555870c257fb600004f4a8f9454c602901520c889fbbacf5"
+  },
+  {
+    "path": "Kuramoto/ClusteringCounts.lean",
+    "sha256": "8a701cd9ee8db3bb37bbafea20906848934e4aa9c17eab671dc5097ee5c195f3"
+  },
+  {
+    "path": "Kuramoto/ClusteringGeometry.lean",
+    "sha256": "74be7adf05a0678f96df2287bac873c775f45307dac6cba39a9e2045850eec15"
+  },
+  {
+    "path": "Kuramoto/ClusteringPrune.lean",
+    "sha256": "da1e371189b6ea2b0f1bd8edea45985e023e7e2bbe179b7bad01bf2998aa63dc"
+  },
+  {
+    "path": "Kuramoto/ClusteringRemainder.lean",
+    "sha256": "2be517e0fb0399031d61d61a456958cb7fe04e83a4ec06f296d28708c1fe7293"
+  },
+  {
+    "path": "Kuramoto/ClusterUpgrade.lean",
+    "sha256": "cc6317a2e5438ca177c6b35f2f05da1d7dfd5cf0971162f7e14eff4e1a77a9b4"
+  },
+  {
+    "path": "Kuramoto/Connectivity.lean",
+    "sha256": "3e9e64a223d907b791352c7e570d5ece0558a1795acbca8e1cb634730a7f0349"
+  },
+  {
+    "path": "Kuramoto/Constants.lean",
+    "sha256": "053865faa7bbb3f3b84a05901076b88b379d3a9b51d182ea178e8ed1fb952c8a"
+  },
+  {
+    "path": "Kuramoto/CriticalConnectivity.lean",
+    "sha256": "19d09d6456c88e531a8f362301d7bb890b340e2a47f7959a83992349438e3af1"
+  },
+  {
+    "path": "Kuramoto/Descent.lean",
+    "sha256": "78a424445165c74f5fc216080dab1694048143748e00f888feae00508fedc253"
+  },
+  {
+    "path": "Kuramoto/ExactCluster.lean",
+    "sha256": "c8f8a59c0912c5d14f3e6370779cb0225f75c5ff53ec2cf608cd66d990ecdae8"
+  },
+  {
+    "path": "Kuramoto/Exceptional.lean",
+    "sha256": "1c9a1513b6cdf73f8b894c49a0cb37c3ad7aa7fea2bbeae9392150b36306c24e"
+  },
+  {
+    "path": "Kuramoto/Final.lean",
+    "sha256": "b342e2cd7aa03ed5ad968518f3bb2e63f57bf0d5395b4ce07be8dd78948faeaa"
+  },
+  {
+    "path": "Kuramoto/FourArcSets.lean",
+    "sha256": "eb167d75ec98f07cf406ea8f6f16c44291758c23b4427dcc64486a217bc86a4c"
+  },
+  {
+    "path": "Kuramoto/FourCluster.lean",
+    "sha256": "453a652336023e69a46429ca28332fa843c38ce077b2215f9dc81058ebfbed7d"
+  },
+  {
+    "path": "Kuramoto/GraphOrderParameters.lean",
+    "sha256": "82179eb3af3f8d0a911712aabe695cc5e17481533f1044732a6da6e46d59f56d"
+  },
+  {
+    "path": "Kuramoto/GraphWeights.lean",
+    "sha256": "0a880281a36700d5a16aa3c559691779b0d7b6cd9eb48cce3e5f4304492e5d51"
+  },
+  {
+    "path": "Kuramoto/IdealGlobal.lean",
+    "sha256": "5b5cf911ae9c29e572a3f0485dbcb7926f66442047b6dc0148c492422a0cc24c"
+  },
+  {
+    "path": "Kuramoto/LocalField.lean",
+    "sha256": "4e851249bf3fb071f1e961442714b5ac39871528dbb6de4df7f79956d9b8abca"
+  },
+  {
+    "path": "Kuramoto/MissingEdges.lean",
+    "sha256": "3bc5a8f7f9a385ea123531388025646ba939057e9d95c0ea4c5a8306c21af878"
+  },
+  {
+    "path": "Kuramoto/MomentIdentity.lean",
+    "sha256": "478a7a19b9af68a84dacd6d3b674508ba95bc5a9586e282dc472a9419c077bd9"
+  },
+  {
+    "path": "Kuramoto/OrderParameters.lean",
+    "sha256": "68af1be283615d4ea7138395eded480344ccc7283c75ae5759133eaef4bad7ab"
+  },
+  {
+    "path": "Kuramoto/Perturbation.lean",
+    "sha256": "d9d4f6ce7dcda14694b8172cf30d164d929c3fa88e29a78a67ffeabdb4cc84c8"
+  },
+  {
+    "path": "Kuramoto/PhaseGeometry.lean",
+    "sha256": "d93bc9281e75f29232bc1b1ec19a964b1c739c1acf627eea9e53506bfaeaef45"
+  },
+  {
+    "path": "Kuramoto/Proposition.lean",
+    "sha256": "a0cb09614ef76cf773f3ea40810db76f8ea791f55dd94c6ec3cd3ae86756aa04"
+  },
+  {
+    "path": "Kuramoto/QuarterGraph.lean",
+    "sha256": "a75003aaeb09a6a76ffe2eb300a083dc5d19f7b6d2a46e09c5b0fff9109bb977"
+  },
+  {
+    "path": "Kuramoto/Repair.lean",
+    "sha256": "dad03ad367c16aba3881670d66f67ebb690ee8d6b68aafeb33bfa0cbe30c3b3b"
+  },
+  {
+    "path": "Kuramoto/Rotation.lean",
+    "sha256": "267301f6dbf0bf73eca65c39079deaea3d7bfa049ff466d12b2a57ae6d5831f6"
+  },
+  {
+    "path": "Kuramoto/RowWeights.lean",
+    "sha256": "766aed4c58083ca4f822d509eb95243af07fbc54db4b7b0e21a2c7b8f2c89cbc"
+  },
+  {
+    "path": "Kuramoto/Semicircle.lean",
+    "sha256": "33884b10bf4e44ec3357f0e74168220070a1669a6cd8d716bfda461daf81d6fe"
+  },
+  {
+    "path": "Kuramoto/Stability.lean",
+    "sha256": "620d95c11cd71883feea00e5a59e158a3f926cfa013c5721bcedb2f1aa63cf32"
+  },
+  {
+    "path": "Kuramoto/Torus.lean",
+    "sha256": "8f9ccb9044d50b33afcff2db9f4584d1a2bd6b1d36e1196cadf9b8e985e6e041"
+  },
+  {
+    "path": "Kuramoto/Trigonometry.lean",
+    "sha256": "87c044b718d453e6040e97ab2108dad7fd29d39b7196bf76318b6583722cccc1"
+  },
+  {
+    "path": "lake-manifest.json",
+    "sha256": "9d814c4f845223733e7a5f17ea9bf9c065c2c3ce78f306155c9921a74875619a"
+  },
+  {
+    "path": "lakefile.toml",
+    "sha256": "8cdf08c4d956daed26eb53ff7a09bd3acd465f5facff285764bdf050e35b34bf"
+  },
+  {
+    "path": "lean-toolchain",
+    "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+  }
+]

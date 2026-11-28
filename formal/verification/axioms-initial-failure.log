@@ -1,0 +1,23 @@
+Kuramoto.synchronized_of_connectivity.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (hn : 2 ≤ Fintype.card V)
+  (hconn : 3 / 4 - 1 / 2 ^ 601 ≤ Kuramoto.connectivity G) (θ : V → ℝ) (hm : IsLocalMin (Kuramoto.energy G) θ) :
+  Kuramoto.Synchronized θ
+Kuramoto.explicitSynchronizationBound : Kuramoto.ExplicitSynchronizationBound
+Kuramoto.torusSynchronizationBound : Kuramoto.TorusSynchronizationBound
+Kuramoto.criticalConnectivity_le_explicit : Kuramoto.criticalConnectivity ≤ 3 / 4 - 1 / 2 ^ 601
+'Kuramoto.explicitSynchronizationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kuramoto.torusSynchronizationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kuramoto.criticalConnectivity_le_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.lean:22:7: error: function expected at
+  `Kuramoto.isPrefixOf
+term has type
+  Name
+def Kuramoto.ExplicitSynchronizationBound : Prop :=
+∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+  2 ≤ n →
+    3 / 4 - 1 / 2 ^ 601 ≤ Kuramoto.connectivity G →
+      ∀ (θ : Fin n → ℝ), IsLocalMin (Kuramoto.energy G) θ → Kuramoto.Synchronized θ
+def Kuramoto.TorusSynchronizationBound : Prop :=
+∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+  2 ≤ n →
+    3 / 4 - 1 / 2 ^ 601 ≤ Kuramoto.connectivity G →
+      ∀ (θ : Fin n → Real.Angle), IsLocalMin (Kuramoto.torusEnergy G) θ → ∀ (u v : Fin n), θ u = θ v

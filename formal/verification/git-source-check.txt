@@ -1,0 +1,1 @@
+PASS: 52 of 52 checked source/configuration SHA-256 hashes match current files; all staged Git blobs preserve those exact bytes.

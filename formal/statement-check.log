@@ -1,0 +1,46 @@
+@Kuramoto.synchronized_of_connectivity.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V] (G : SimpleGraph.{u_1} V),
+  LE.le.{0} 2 (Fintype.card.{u_1} V) →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} (3 / 4) (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} 2 601)))
+        (Kuramoto.connectivity.{u_1} G) →
+      ∀ (θ : V → Real), IsLocalMin.{u_1, 0} (Kuramoto.energy.{u_1} G) θ → Kuramoto.Synchronized.{u_1} θ
+Kuramoto.explicitSynchronizationBound : Kuramoto.ExplicitSynchronizationBound
+Kuramoto.torusSynchronizationBound : Kuramoto.TorusSynchronizationBound
+Kuramoto.criticalConnectivity_le_explicit : Kuramoto.criticalConnectivity ≤ 3 / 4 - 1 / 2 ^ 601
+def Kuramoto.ExplicitSynchronizationBound : Prop :=
+∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+  2 ≤ n →
+    3 / 4 - 1 / 2 ^ 601 ≤ Kuramoto.connectivity G →
+      ∀ (θ : Fin n → ℝ), IsLocalMin (Kuramoto.energy G) θ → Kuramoto.Synchronized θ
+def Kuramoto.TorusSynchronizationBound : Prop :=
+∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+  2 ≤ n →
+    3 / 4 - 1 / 2 ^ 601 ≤ Kuramoto.connectivity G →
+      ∀ (θ : Fin n → Real.Angle), IsLocalMin (Kuramoto.torusEnergy G) θ → ∀ (u v : Fin n), θ u = θ v
+def Kuramoto.connectivity.{u_1} : {V : Type u_1} → [inst : Fintype V] → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] G => ↑G.minDegree / (↑(Fintype.card V) - 1)
+def Kuramoto.energy.{u_1} : {V : Type u_1} → [inst : Fintype V] → SimpleGraph V → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] G θ => -(1 / 2) * ∑ u, ∑ v, if G.Adj u v then Real.cos (θ u - θ v) else 0
+def Kuramoto.torusEnergy.{u_1} : {V : Type u_1} → [inst : Fintype V] → SimpleGraph V → (V → Real.Angle) → ℝ :=
+fun {V} [Fintype V] G θ => -(1 / 2) * ∑ u, ∑ v, if G.Adj u v then (θ u - θ v).cos else 0
+def Kuramoto.Synchronized.{u_1} : {V : Type u_1} → (V → ℝ) → Prop :=
+fun {V} θ => ∀ (u v : V), Real.cos (θ u - θ v) = 1
+def Kuramoto.SynchronizingThreshold : ℝ → Prop :=
+fun c =>
+  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+    2 ≤ n →
+      c ≤ Kuramoto.connectivity G →
+        ∀ (θ : Fin n → Real.Angle), IsLocalMin (Kuramoto.torusEnergy G) θ → ∀ (u v : Fin n), θ u = θ v
+def Kuramoto.sufficientThresholds : Set ℝ :=
+{c | 0 ≤ c ∧ c ≤ 1 ∧ Kuramoto.SynchronizingThreshold c}
+def Kuramoto.criticalConnectivity : ℝ :=
+sInf Kuramoto.sufficientThresholds
+def IsLocalMin.{u, v} : {α : Type u} →
+  {β : Type v} → [inst : TopologicalSpace α] → [inst : Preorder β] → (α → β) → α → Prop :=
+fun {α} {β} [TopologicalSpace α] [Preorder β] f a => IsMinFilter f (nhds a) a
+def IsMinFilter.{u, v} : {α : Type u} → {β : Type v} → [inst : Preorder β] → (α → β) → Filter α → α → Prop :=
+fun {α} {β} [Preorder β] f l a => ∀ᶠ (x : α) in l, f a ≤ f x
+def Real.Angle : Type :=
+AddCircle (2 * Real.pi)
+'Kuramoto.synchronized_of_connectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kuramoto.torusSynchronizationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kuramoto.criticalConnectivity_le_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
